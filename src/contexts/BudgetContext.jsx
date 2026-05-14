@@ -2,7 +2,7 @@ import { createContext, useState } from "react";
 
 const BudgetContext = createContext(null);
 
-function BudgetContext({ children }) {
+function BudgetProv({ children }) {
     const [budgetMode, setBudgetMode] = useState(false);
 
     return (
@@ -12,4 +12,7 @@ function BudgetContext({ children }) {
     );
 }
 
-export default BudgetContext;
+export {
+    BudgetProv,
+    BudgetContext
+};

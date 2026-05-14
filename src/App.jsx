@@ -5,20 +5,23 @@ import AboutUs from "./components/pages/AboutUs.jsx";
 import OurProducts from "./components/pages/OurProducts.jsx";
 import ThisProduct from "./components/pages/ThisProduct.jsx";
 import NotFound from "./components/NotFound.jsx";
+import { BudgetProv } from "./contexts/BudgetContext.jsx";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<BaseLayout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/aboutus" element={<AboutUs />} />
-          <Route path="/ourproducts" element={<OurProducts />} />
-          <Route path="/product/:thisproductid" element={<ThisProduct />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <BudgetProv>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<BaseLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/aboutus" element={<AboutUs />} />
+            <Route path="/ourproducts" element={<OurProducts />} />
+            <Route path="/product/:thisproductid" element={<ThisProduct />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </BudgetProv>
   );
 }
 
